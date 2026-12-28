@@ -249,7 +249,7 @@ func ReleaseAction(db *sql.DB, eventID, action string) error {
 	return nil
 }
 
-// AnalyzeText sends a Reddit post's title and body to OpenAI for analysis using the gpt-5-mini model
+// AnalyzeText sends a Reddit post's title and body to OpenAI for analysis using the gpt-6-luna model
 func AnalyzeText(apiKey, prompt, postTitle, postBody string) (bool, error) {
 	client := openai.NewClient(apiKey)
 
@@ -260,7 +260,7 @@ func AnalyzeText(apiKey, prompt, postTitle, postBody string) (bool, error) {
 	log.Println("Sending text to OpenAI for analysis...")
 
 	resp, err := client.CreateChatCompletion(context.Background(), openai.ChatCompletionRequest{
-		Model: "gpt-5-mini",
+		Model: "gpt-6-luna",
 		Messages: []openai.ChatCompletionMessage{
 			{
 				Role:    openai.ChatMessageRoleSystem,
